@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "queue": {
+      "$arena": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "invites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    },
+    "matches": {
+      "$mid": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists()",
+        "res": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "alive": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        }
+      }
+    }
+  }
+}
